@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-hot-toast';
-import { 
+import {
   ArrowLeft,
   FileText,
   User,
@@ -9,6 +9,7 @@ import {
   Phone,
   Calendar,
   Briefcase,
+  Users,
 } from 'lucide-react';
 import { ppfAPI } from '../utils/api';
 
@@ -159,6 +160,14 @@ const PPFView = () => {
           </section>
 
           {/* Co-authors */}
+          {/*
+            Co-author 3 is a legacy structured field (co3_name etc.) from an
+            older version of the form. The current submission form has no
+            "co-presenter 3" fields - instead it collects any additional
+            co-presenters as free text in pr4_bio, rendered separately below
+            as "Remaining Co-Presenters" so it isn't silently dropped when
+            co3_name is empty (which it always is for current submissions).
+          */}
           {[1, 2, 3].map((num) => {
             const coEmail = ppf[`co${num}_email`];
             const coName = ppf[`co${num}_name`];
@@ -215,6 +224,21 @@ const PPFView = () => {
               </section>
             );
           })}
+
+          {/* Remaining Co-Presenters (free text, stored in pr4_bio) - shown
+              here rather than inside a "Co-author 3" card since the current
+              form has no structured fields for it. Skipped when co3_name is
+              present, since that legacy case already shows pr4_bio as
+              Co-author 3's bio above. */}
+          {ppf.pr4_bio && !ppf.co3_name && (
+            <section className="bg-purple-50 rounded-lg p-4">
+              <h4 className="text-lg font-semibold text-gray-900 mb-3 flex items-center gap-2">
+                <Users size={18} className="text-gray-600" />
+                Remaining Co-Presenters
+              </h4>
+              <p className="text-gray-900 whitespace-pre-wrap">{ppf.pr4_bio}</p>
+            </section>
+          )}
 
           {/* Submission Info */}
           <section className="bg-gray-50 rounded-lg p-4">

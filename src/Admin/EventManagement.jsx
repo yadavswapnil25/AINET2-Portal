@@ -4,6 +4,7 @@ import {
   Plus, Trash2, MapPin, Calendar, Clock, Link2, CheckCircle2, XCircle, ChevronLeft, ChevronRight, ChevronUp, ChevronDown
 } from 'lucide-react';
 import ConfirmModal from '../components/ConfirmModal';
+import RichTextEditor from '../components/RichTextEditor';
 import { eventAPI } from '../utils/api';
 
 const EventManagement = () => {
@@ -536,7 +537,7 @@ const EventManagement = () => {
               </div>
               <div>
                 <label className="block text-sm font-medium mb-1">Description</label>
-                <textarea value={form.description} onChange={(e)=>setForm(f=>({ ...f, description: e.target.value }))} rows={3} className="w-full px-3 py-2 border border-gray-200 rounded-lg text-sm" />
+                <RichTextEditor value={form.description} onChange={(html)=>setForm(f=>({ ...f, description: html }))} placeholder="Event description" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>

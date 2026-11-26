@@ -135,7 +135,7 @@ const DRFManagement = () => {
       const ts = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}_${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
       const contentDisposition = response.headers['content-disposition'] || '';
       const match = contentDisposition.match(/filename\*=UTF-8''([^;]+)|filename="?([^";]+)"?/);
-      const filename = (match && (decodeURIComponent(match[1] || match[2]))) || `drf_export_${ts}.csv`;
+      const filename = (match && (decodeURIComponent(match[1] || match[2]))) || `drf_export_${ts}.xlsx`;
       link.setAttribute('download', filename);
       document.body.appendChild(link);
       link.click();
@@ -445,7 +445,7 @@ const DRFManagement = () => {
             className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white px-3 py-2 rounded text-sm"
           >
             <Download size={16} />
-            Export
+            Export Excel
           </button>
           <button
             onClick={handleBulkDelete}

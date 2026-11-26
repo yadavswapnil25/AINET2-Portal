@@ -22,6 +22,7 @@ import MembershipManagement from './Admin/MembershipManagement';
 import BannerManagement from './Admin/BannerManagement';
 import EventManagement from './Admin/EventManagement';
 import PartnerManagement from './Admin/PartnerManagement';
+import AddaManagement from './Admin/AddaManagement';
 import GalleryManagement from './Admin/GalleryManagement';
 import NewsManagement from './Admin/NewsManagement';
 import NewsletterManagement from './Admin/NewsletterManagement';
@@ -100,6 +101,7 @@ function App() {
               <Route path="banners" element={<BannerManagement />} />
               <Route path="events" element={<EventManagement />} />
               <Route path="partners" element={<PartnerManagement />} />
+              <Route path="adda" element={<AddaManagement />} />
               <Route path="sponsors" element={<SponsorManagement />} />
               <Route path="galleries" element={<GalleryManagement />} />
               <Route path="news-management" element={<NewsManagement />} />

@@ -506,7 +506,10 @@ export const partnerAPI = {
     if (link_url !== undefined) formData.append('link_url', link_url);
     if (is_active !== undefined) formData.append('is_active', is_active ? '1' : '0');
     if (sort_order !== undefined) formData.append('sort_order', String(sort_order));
-    const response = await apiClient.put(`/client/admin/partners/${id}`, formData, {
+    // PHP doesn't parse multipart bodies on PUT, so send POST and let Laravel's
+    // _method override route it to the PUT endpoint.
+    formData.append('_method', 'PUT');
+    const response = await apiClient.post(`/client/admin/partners/${id}`, formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return response.data;
@@ -952,6 +955,76 @@ export const feedbackAPI = {
   },
   getFeedback: async (id) => {
     const response = await apiClient.get(`/client/admin/feedback/${id}`);
+    return response.data;
+  },
+};
+
+// AINET Adda (blog) posts
+const appendBlogFields = (formData, fields) => {
+  const { featuredImageFile, removeFeaturedImage, tags, is_featured, ...rest } = fields;
+  Object.entries(rest).forEach(([key, value]) => {
+    if (value !== undefined) formData.append(key, value ?? '');
+  });
+  if (tags !== undefined) formData.append('tags', Array.isArray(tags) ? tags.join(',') : (tags || ''));
+  if (is_featured !== undefined) formData.append('is_featured', is_featured ? '1' : '0');
+  if (featuredImageFile) formData.append('featured_image', featuredImageFile);
+  if (removeFeaturedImage) formData.append('remove_featured_image', '1');
+  return formData;
+};
+
+export const blogAPI = {
+  getPosts: async (params = {}) => {
+    const queryParams = new URLSearchParams({
+      per_page: params.per_page || 10,
+      page: params.page || 1,
+      search: params.search || '',
+      sort_by: params.sort_by || 'published_at',
+      sort_order: params.sort_order || 'desc',
+    });
+    if (params.status) queryParams.append('status', params.status);
+    const response = await apiClient.get(`/client/admin/blogs?${queryParams}`);
+    return response.data;
+  },
+
+  getPost: async (id) => {
+    const response = await apiClient.get(`/client/admin/blogs/${id}`);
+    return response.data;
+  },
+
+  createPost: async (fields) => {
+    const response = await apiClient.post('/client/admin/blogs', appendBlogFields(new FormData(), fields));
+    return response.data;
+  },
+
+  // PHP doesn't parse multipart bodies on PUT, so send POST and let Laravel's
+  // _method override route it to the PUT endpoint.
+  updatePost: async (id, fields) => {
+    const formData = appendBlogFields(new FormData(), fields);
+    formData.append('_method', 'PUT');
+    const response = await apiClient.post(`/client/admin/blogs/${id}`, formData);
+    return response.data;
+  },
+
+  deletePost: async (id) => {
+    const response = await apiClient.delete(`/client/admin/blogs/${id}`);
+    return response.data;
+  },
+
+  bulkDeletePosts: async (ids = []) => {
+    const response = await apiClient.delete('/client/admin/blogs/bulk', { data: { ids } });
+    return response.data;
+  },
+
+  uploadImage: async (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    const response = await apiClient.post('/client/admin/blogs/upload-image', formData);
+    return response.data;
+  },
+
+  // Copies articles from a WordPress blog or category; takes a while for big blogs.
+  importPosts: async ({ url, status = 'published' }) => {
+    const response = await apiClient.post('/client/admin/blogs/import', { url, status }, { timeout: 15 * 60 * 1000 });
     return response.data;
   },
 };

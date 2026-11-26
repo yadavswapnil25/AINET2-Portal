@@ -97,6 +97,7 @@ const Sidebar = ({ isOpen, onClose }) => {
          { label: 'Banners', path: '/admin/banners' },
          { label: 'Highlights', path: '/admin/highlights' },
          { label: 'Partners', path: '/admin/partners' },
+         { label: 'AINET Adda', path: '/admin/adda' },
          { label: 'Gallery', path: '/admin/galleries' },
          { label: 'Webinars', path: '/admin/webinars' },
        ] 

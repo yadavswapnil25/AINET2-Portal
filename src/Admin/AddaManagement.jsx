@@ -8,6 +8,7 @@ import ConfirmModal from '../components/ConfirmModal';
 import RichTextEditor from '../components/RichTextEditor';
 import { blogAPI } from '../utils/api';
 import { webAppUrl } from '../utils/constants';
+import { shrinkImage } from '../utils/shrinkImage';
 
 // AINET Adda: the articles shown on the website's AINET Adda page.
 
@@ -37,6 +38,11 @@ const formatDate = (iso) => (iso
   : '—');
 
 const errorMessage = (e, fallback) => {
+  // Upload refused by the web server or PHP for being too big. nginx answers
+  // without CORS headers, so the browser then reports no response at all.
+  if (e?.response?.status === 413) return 'The picture is too large for the server. Choose a smaller picture.';
+  if (e?.request && !e?.response) return 'No answer from the server. If you added a picture, it may be too large for the server; try a smaller one.';
+
   const data = e?.response?.data;
   const errors = data?.errors;
   if (errors && typeof errors === 'object') {
@@ -213,7 +219,7 @@ const AddaManagement = () => {
 
   const uploadInlineImage = async (file) => {
     try {
-      const res = await blogAPI.uploadImage(file);
+      const res = await blogAPI.uploadImage(await shrinkImage(file));
       return res.data.url;
     } catch (e) {
       toast.error(errorMessage(e, 'Image upload failed'));
@@ -636,12 +642,15 @@ const AddaManagement = () => {
                         type="file"
                         accept="image/jpeg,image/png,image/webp,image/gif"
                         className="hidden"
-                        onChange={(e) => {
-                          const file = e.target.files?.[0] || null;
-                          if (!file) return;
+                        onChange={async (e) => {
+                          const input = e.target;
+                          const picked = input.files?.[0] || null;
+                          if (!picked) return;
+                          // Big photos are made smaller first so the server accepts them.
+                          const file = await shrinkImage(picked);
                           if (file.size > 5 * 1024 * 1024) {
                             toast.error('Picture must be 5 MB or smaller');
-                            e.target.value = '';
+                            input.value = '';
                             return;
                           }
                           setImageFile(file);
@@ -650,7 +659,7 @@ const AddaManagement = () => {
                           setDirty(true);
                         }}
                       />
-                      <p className={hintClass}>Shown on the post card and at the top of the article. JPG, PNG, WebP or GIF, up to 5 MB.</p>
+                      <p className={hintClass}>Shown on the post card and at the top of the article. JPG, PNG, WebP or GIF. Large photos are resized automatically.</p>
                     </div>
 
                     <div className="space-y-3 rounded-lg border border-gray-200 p-4">

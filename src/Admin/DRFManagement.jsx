@@ -445,7 +445,7 @@ const DRFManagement = () => {
             className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white px-3 py-2 rounded text-sm"
           >
             <Download size={16} />
-            Export Excel
+            {selectedIds.length ? `Export selected (${selectedIds.length})` : 'Export Excel'}
           </button>
           <button
             onClick={handleBulkDelete}

@@ -88,6 +88,7 @@ const PPFManagement = () => {
         sort_order: sortOrder,
         start_date: appliedStartDate,
         end_date: appliedEndDate,
+        selected_ids: selectedIds.length > 0 ? selectedIds : undefined, // Export selected records if any, otherwise export filtered records
       });
 
       const blob = new Blob([response.data], { type: response.headers['content-type'] || 'application/octet-stream' });
@@ -354,7 +355,7 @@ const PPFManagement = () => {
             className="inline-flex items-center gap-2 bg-gray-800 hover:bg-gray-900 text-white px-3 py-2 rounded text-sm"
           >
             <Download size={16} />
-            Export Excel
+            {selectedIds.length ? `Export selected (${selectedIds.length})` : 'Export Excel'}
           </button>
           <button
             onClick={handleBulkDelete}

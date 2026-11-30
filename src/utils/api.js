@@ -203,6 +203,10 @@ export const ppfAPI = {
     if (params.end_date) {
       queryParams.append('end_date', params.end_date);
     }
+    // Ticked records: only these are exported
+    if (Array.isArray(params.selected_ids) && params.selected_ids.length > 0) {
+      params.selected_ids.forEach((id) => queryParams.append('selected_ids[]', id));
+    }
     const response = await apiClient.get(`/client/admin/ppf/export?${queryParams}`, {
       responseType: 'blob',
     });

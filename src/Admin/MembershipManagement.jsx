@@ -1439,6 +1439,25 @@ const MembershipManagement = () => {
                         <p className="text-sm text-gray-900">{viewDetails.address || '-'}</p>
                       )}
                     </div>
+                    {/* Individual members give their institution's address on the website form too.
+                        (Institutional members see it under Institution Information instead.) */}
+                    {!(viewDetails.membership_type === 'Institutional' || (isEditing && formData.membership_type === 'Institutional')) && (
+                      <div className="md:col-span-2">
+                        <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">Institution Address</label>
+                        {isEditing ? (
+                          <textarea
+                            name="address_institution"
+                            value={formData.address_institution || ''}
+                            onChange={handleChange}
+                            rows={3}
+                            maxLength={255}
+                            className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
+                          />
+                        ) : (
+                          <p className="text-sm text-gray-900 whitespace-pre-line">{viewDetails.address_institution || '-'}</p>
+                        )}
+                      </div>
+                    )}
                     <div>
                       <label className="text-xs font-bold text-gray-700 uppercase tracking-wide block mb-1">State</label>
                       {isEditing ? (

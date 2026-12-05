@@ -963,6 +963,42 @@ export const feedbackAPI = {
   },
 };
 
+// Messages from the website's Contact Us page
+export const contactMessageAPI = {
+  getMessages: async (params = {}) => {
+    const queryParams = new URLSearchParams({
+      per_page: params.per_page || 10,
+      page: params.page || 1,
+      search: params.search || '',
+      sort_order: params.sort_order || 'desc',
+    });
+    if (params.status) queryParams.append('status', params.status);
+    const response = await apiClient.get(`/client/admin/contact-messages?${queryParams}`);
+    return response.data;
+  },
+
+  // Opening a message marks it as read.
+  getMessage: async (id) => {
+    const response = await apiClient.get(`/client/admin/contact-messages/${id}`);
+    return response.data;
+  },
+
+  setRead: async (id, isRead) => {
+    const response = await apiClient.put(`/client/admin/contact-messages/${id}`, { is_read: isRead });
+    return response.data;
+  },
+
+  deleteMessage: async (id) => {
+    const response = await apiClient.delete(`/client/admin/contact-messages/${id}`);
+    return response.data;
+  },
+
+  bulkDeleteMessages: async (ids = []) => {
+    const response = await apiClient.delete('/client/admin/contact-messages/bulk', { data: { ids } });
+    return response.data;
+  },
+};
+
 // AINET Adda (blog) posts
 const appendBlogFields = (formData, fields) => {
   const { featuredImageFile, removeFeaturedImage, tags, is_featured, ...rest } = fields;

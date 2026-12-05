@@ -23,6 +23,7 @@ import BannerManagement from './Admin/BannerManagement';
 import EventManagement from './Admin/EventManagement';
 import PartnerManagement from './Admin/PartnerManagement';
 import AddaManagement from './Admin/AddaManagement';
+import ContactMessages from './Admin/ContactMessages';
 import GalleryManagement from './Admin/GalleryManagement';
 import NewsManagement from './Admin/NewsManagement';
 import NewsletterManagement from './Admin/NewsletterManagement';
@@ -107,6 +108,7 @@ function App() {
               <Route path="news-management" element={<NewsManagement />} />
               <Route path="newsletters" element={<NewsletterManagement />} />
               <Route path="feedback" element={<FeedbackManagement />} />
+              <Route path="contact-messages" element={<ContactMessages />} />
               <Route path="feedback/:id" element={<FeedbackView />} />
               <Route index element={<Navigate to="dashboard" replace />} />
             </Route>

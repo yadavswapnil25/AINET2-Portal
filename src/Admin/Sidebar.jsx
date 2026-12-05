@@ -21,6 +21,7 @@ import {
   Sparkles,
   MessageSquare,
   Globe,
+  Inbox,
 } from 'lucide-react';
 import { IoHome } from "react-icons/io5";
 import { useAuth } from '../context/AuthContext';
@@ -107,6 +108,7 @@ const Sidebar = ({ isOpen, onClose }) => {
      { icon: Mail, label: 'Newsletters', path: '/admin/newsletters' },
      { icon: Newspaper, label: 'News', path: '/admin/news-management' },
      { icon: MessageSquare, label: 'Feedback', path: '/admin/feedback' },
+     { icon: Inbox, label: 'Contact Messages', path: '/admin/contact-messages' },
   ];
 
   // Auto-open dropdown if current path belongs to a subItem

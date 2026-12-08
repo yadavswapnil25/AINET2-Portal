@@ -46,7 +46,7 @@ const DRFManagement = () => {
   const [endDate, setEndDate] = useState(searchParams.get('end_date') || '');
   const [appliedStartDate, setAppliedStartDate] = useState(searchParams.get('start_date') || '');
   const [appliedEndDate, setAppliedEndDate] = useState(searchParams.get('end_date') || '');
-  const [conferenceFilter, setConferenceFilter] = useState(searchParams.get('conference_filter') || '9th_conference');
+  const [conferenceFilter, setConferenceFilter] = useState(searchParams.get('conference_filter') || '10th_conference');
   const [paymentStatusFilter, setPaymentStatusFilter] = useState(searchParams.get('payment_status') || 'all');
   const [pageInput, setPageInput] = useState('');
 
@@ -83,7 +83,7 @@ const DRFManagement = () => {
   const handleView = (id) => {
     // Preserve query parameters when navigating to view/edit
     const params = new URLSearchParams();
-    if (conferenceFilter && conferenceFilter !== '9th_conference') {
+    if (conferenceFilter && conferenceFilter !== '10th_conference') {
       params.set('conference_filter', conferenceFilter);
     }
     if (paymentStatusFilter && paymentStatusFilter !== 'all') {
@@ -211,7 +211,7 @@ const DRFManagement = () => {
 
   // Sync state from URL params when they change (e.g., browser back/forward)
   useEffect(() => {
-    const urlConferenceFilter = searchParams.get('conference_filter') || '9th_conference';
+    const urlConferenceFilter = searchParams.get('conference_filter') || '10th_conference';
     const urlPaymentStatusFilter = searchParams.get('payment_status') || 'all';
     const urlStartDate = searchParams.get('start_date') || '';
     const urlEndDate = searchParams.get('end_date') || '';
@@ -255,7 +255,7 @@ const DRFManagement = () => {
   // Update URL params when filters change
   useEffect(() => {
     const params = new URLSearchParams();
-    if (conferenceFilter && conferenceFilter !== '9th_conference') {
+    if (conferenceFilter && conferenceFilter !== '10th_conference') {
       params.set('conference_filter', conferenceFilter);
     }
     if (paymentStatusFilter && paymentStatusFilter !== 'all') {
@@ -497,7 +497,8 @@ const DRFManagement = () => {
                 }}
                 className="px-3 py-2 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm"
               >
-                <option value="9th_conference">9th Conference Only</option>
+                <option value="10th_conference">10th Conference Only</option>
+                <option value="9th_conference">9th Conference</option>
                 <option value="all">All Conferences</option>
               </select>
             </div>
@@ -586,6 +587,9 @@ const DRFManagement = () => {
                   Phone
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Presenting
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Payment Status
                 </th>
                 <th onClick={() => handleSort('created_at')} className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100">
@@ -623,6 +627,21 @@ const DRFManagement = () => {
                       <Phone size={14} className="text-gray-400" />
                       <span>+{drf.country_code || ''} {drf.phone_no || '-'}</span>
                     </div>
+                  </td>
+                  <td className="px-6 py-3 text-sm">
+                    {/* "If yes, what are you presenting?" from the DRF form */}
+                    {String(drf.conference || '').toUpperCase() === 'YES' ? (
+                      <div className="flex flex-wrap gap-1">
+                        {String(drf.types || '').split(',').map((t) => t.trim()).filter(Boolean).map((type) => (
+                          <span key={type} className="whitespace-nowrap rounded-full bg-teal-50 px-2 py-0.5 text-xs font-medium text-teal-800 ring-1 ring-teal-200">
+                            {type}
+                          </span>
+                        ))}
+                        {!String(drf.types || '').trim() && <span className="text-xs text-gray-500">Yes (type not given)</span>}
+                      </div>
+                    ) : (
+                      <span className="text-xs text-gray-400">No</span>
+                    )}
                   </td>
                   <td className="px-6 py-3 whitespace-nowrap text-sm">
                     <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${

@@ -245,6 +245,11 @@ const DRFView = () => {
                 )}
               </div>
               <div>
+                <label className="text-sm font-bold text-gray-700">Membership ID</label>
+                {/* As typed on the form, else from the linked member account */}
+                <p className="text-gray-900">{drf.membership_id || drf.user?.m_id || '-'}</p>
+              </div>
+              <div>
                 <label className="text-sm font-bold text-gray-700">Registration Type</label>
                 {isEditing ? (
                   <input
@@ -472,7 +477,7 @@ const DRFView = () => {
                     name="types"
                     value={formData.types || ''}
                     onChange={handleChange}
-                    placeholder="e.g., Paper, Poster, Workshop, Virtual Presentation"
+                    placeholder="e.g., Paper (15 mins), Video (4 mins), Poster"
                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   />
                 ) : (
@@ -497,6 +502,7 @@ const DRFView = () => {
                     className="mt-1 w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500"
                   >
                     <option value="">Select Conference</option>
+                    <option value="10th_conference">10th Conference</option>
                     <option value="9th_conference">9th Conference</option>
                     <option value="8th_conference">8th Conference</option>
                     <option value="7th_conference">7th Conference</option>
@@ -504,7 +510,12 @@ const DRFView = () => {
                     <option value="5th_conference">5th Conference</option>
                   </select>
                 ) : (
-                  <p className="text-gray-900">{drf.conference_attendance || '-'}</p>
+                  <p className="text-gray-900">
+                    {/* "10th_conference" -> "10th Conference" */}
+                    {drf.conference_attendance
+                      ? drf.conference_attendance.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())
+                      : '-'}
+                  </p>
                 )}
               </div>
               <div className="md:col-span-2">

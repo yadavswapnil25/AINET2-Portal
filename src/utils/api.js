@@ -236,7 +236,7 @@ export const drfAPI = {
       search: params.search || '',
       sort_by: params.sort_by || 'created_at',
       sort_order: params.sort_order || 'desc',
-      conference_filter: params.conference_filter || '9th_conference',
+      conference_filter: params.conference_filter || '10th_conference',
     });
     if (params.start_date) {
       queryParams.append('start_date', params.start_date);
@@ -265,7 +265,7 @@ export const drfAPI = {
       search: params.search || '',
       sort_by: params.sort_by || 'created_at',
       sort_order: params.sort_order || 'desc',
-      conference_filter: params.conference_filter || '9th_conference',
+      conference_filter: params.conference_filter || '10th_conference',
     });
     if (params.start_date) {
       queryParams.append('start_date', params.start_date);
